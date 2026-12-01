@@ -1,6 +1,6 @@
 {
-  "version": "2026-11",
-  "note": "金額は2026年11月時点の目安。すべて税込（消費税10%）で統一する。日本のサービスは総額表示義務があるため表示価格がそのまま税込だが、USD建て（ChatGPT/Claude等）は公式が税抜表示なので+10%して入れること。家賃・保険料は非課税。プラン改定で変わるため必要に応じて更新してください。currency: JPY/USD, cycle: weekly/monthly/yearly。formerNames: 改名前の名前（サービスが改名したら name を新しい名前にし、旧名をここへ入れる。アプリは旧名で保存された既存サブスクの編集画面でお知らせを出し、プリセット検索でも照合する。古い版のアプリは読み飛ばす）。priceHistory: 値上げの記録（effectiveDate=新価格の施行日・cycle・currency・oldAmount→newAmount・source=出典。月次の価格チェックで金額を上げたら 1 行足す。アプリは登録額が旧価格のままの既存サブスクに一覧と編集画面で「値上げされたようです」と知らせ、1 回押せば今の価格に直せる。サイト Subscope-site の presets.json にも同じ物を入れること＝アプリはリモートの物を優先して読む）。cancelUrl: 解約の手順のページ（公式サイト cancel.html のそのサービスの行 #s-<id>。id は cancel.json。アプリ 2.2〜は編集画面に「解約の手順を見る」を出す。https・ks-jf.github.io だけを開く。固定費には付けない。build_cancel.py が行き先の有無を確かめる）",
+  "version": "2026-12",
+  "note": "金額は2026年12月時点の目安。すべて税込（消費税10%）で統一する。日本のサービスは総額表示義務があるため表示価格がそのまま税込だが、USD建て（ChatGPT/Claude等）は公式が税抜表示なので+10%して入れること。家賃・保険料は非課税。プラン改定で変わるため必要に応じて更新してください。currency: JPY/USD, cycle: weekly/monthly/yearly。formerNames: 改名前の名前（サービスが改名したら name を新しい名前にし、旧名をここへ入れる。アプリは旧名で保存された既存サブスクの編集画面でお知らせを出し、プリセット検索でも照合する。古い版のアプリは読み飛ばす）。priceHistory: 値上げの記録（effectiveDate=新価格の施行日・cycle・currency・oldAmount→newAmount・source=出典。月次の価格チェックで金額を上げたら 1 行足す。アプリは登録額が旧価格のままの既存サブスクに一覧と編集画面で「値上げされたようです」と知らせ、1 回押せば今の価格に直せる。サイト Subscope-site の presets.json にも同じ物を入れること＝アプリはリモートの物を優先して読む）。cancelUrl: 解約の手順のページ（公式サイト cancel.html のそのサービスの行 #s-<id>。id は cancel.json。アプリ 2.2〜は編集画面に「解約の手順を見る」を出す。https・ks-jf.github.io だけを開く。固定費には付けない。build_cancel.py が行き先の有無を確かめる）",
   "presets": [
     {
       "name": "Netflix",
@@ -8,7 +8,10 @@
       "category": "エンタメ",
       "cancelUrl": "https://ks-jf.github.io/Subscope-site/cancel.html#s-netflix",
       "plans": [
-        { "cycle": "monthly", "currency": "JPY", "amount": 1590 }
+        { "cycle": "monthly", "currency": "JPY", "amount": 1790 }
+      ],
+      "priceHistory": [
+        { "effectiveDate": "2026-11-14", "cycle": "monthly", "currency": "JPY", "oldAmount": 1590, "newAmount": 1790, "source": "PHILE WEB 2026-11-14 https://www.phileweb.com/news/d-av/202611/14/66383.html" }
       ]
     },
     {

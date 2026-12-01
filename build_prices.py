@@ -61,6 +61,9 @@ CYCLE_LABEL = {"weekly": "週", "monthly": "月", "yearly": "年"}
 # - 税込に揃えただけの変更（ChatGPT / Claude の US$20→22・2026-09）は値上げではないので載せない
 # 新価格が現在の presets.json と食い違うと build 時に警告する（載せ忘れ・直し忘れの検知）。
 PRICE_HIKES = [
+    {"name": "Netflix", "date": "2026-11-14", "monthly": (1590, 1790),
+     "note": "スタンダード。既存会員は 12/14 以降の請求日から",
+     "source": ("PHILE WEB 2026-11-14", "https://www.phileweb.com/news/d-av/202611/14/66383.html")},
     {"name": "Hulu", "date": "2026-10-01", "monthly": (1026, 1320),
      "note": "既存会員は 10/1 以降の最初の請求日から",
      "source": ("Selectra（2026-10-19 更新）", "https://selectra.jp/streaming/news/hulu-price-increase-2026")},
