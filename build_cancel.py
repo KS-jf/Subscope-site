@@ -41,6 +41,8 @@ APP_STORE_URL_CANCEL = APP_STORE_URL + "?pt=129017883&ct=web-cancel&mt=8"
 ROW_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SUPPORT_MAIL = "subscope.app@proton.me"
 EXCLUDED_CATEGORIES = {"固定費"}
+# 「途中で割引の案内が出たら」の節の根拠（Apple のお知らせ）を読んで確かめた日（inbox ss-261217-2）
+OFFER_CHECKED = "2026-12-18"
 
 # 解約の窓口（cancel.json の where）の表示
 WHERE_LABEL = {
@@ -215,6 +217,8 @@ def render_page(data: dict, today: dt.date) -> str:
              "acceptedAnswer": {"@type": "Answer", "text": "多くのサービス（Netflix・Spotify・YouTube Premium・ChatGPT Plus・Google One など）は、解約しても支払い済みの期間の終わりまで使えます。ただし U-NEXT の Web 登録のように解約した時点で見られなくなるサービスもあるので、各サービスの公式ページで確認してください。"}},
             {"@type": "Question", "name": "年払いのサブスクを途中で解約したら、残りの期間分は返金されますか？",
              "acceptedAnswer": {"@type": "Answer", "text": "返金されないか、期間の終わりまで請求が続くのが一般的です（DAZN の年間プラン（月々払い）は 12 か月分の請求が続きます）。Adobe のように購入から 14 日以内なら全額返金という例外もあるので、年払いにする前に各サービスの解約ページで条件を確かめてください。"}},
+            {"@type": "Question", "name": "解約の途中で割引や特典の案内が出たら、どうすればいいですか？",
+             "acceptedAnswer": {"@type": "Answer", "text": "サービスによっては、解約の手続きの途中に「割引で続けませんか」といった引き止めの案内が出ることがあります。案内を受けると契約は続き、解約にはなりません。やめるつもりなら案内を断り、最後の確認まで進めてください。受ける場合は、割引がいつまでで、その後いくらになるかを控えておくと、元の金額に戻った時に気づけます。"}},
         ],
     }
 
@@ -322,7 +326,7 @@ def render_page(data: dict, today: dt.date) -> str:
     ここでは、サービスごとの解約の窓口と、公式の解約ページへのリンクを<strong>確認日つき</strong>でまとめました。
     手順そのものは各社の画面が変わるたびに古くなるので、ここには書かずに公式ページへつないでいます。</p>
 
-    <p class="nav"><a href="#route">まず登録した経路を確かめる</a> ／ {nav} ／ <a href="#yearly">年払いと解約後の注意</a> ／ <a href="#about">このデータについて</a></p>
+    <p class="nav"><a href="#route">まず登録した経路を確かめる</a> ／ {nav} ／ <a href="#offer">途中で割引の案内が出たら</a> ／ <a href="#yearly">年払いと解約後の注意</a> ／ <a href="#about">このデータについて</a></p>
 
     <h2 id="route">まず「どこで登録したか」を確かめる</h2>
     <div class="card">
@@ -346,6 +350,19 @@ def render_page(data: dict, today: dt.date) -> str:
     </div>
 
     {sections}
+
+    <h2 id="offer">解約の途中で「割引の案内」が出ることがあります</h2>
+    <div class="card note">
+      <p style="margin:0 0 .4em;">サービスによっては、解約の手続きの途中に「割引で続けませんか」「◯か月無料で続けられます」といった<strong>引き止めの案内</strong>が出ることがあります。
+      サービスのサイトでの解約だけでなく、iPhone の「サブスクリプション」設定（App Store 経由）の解約の画面でも、サービス側が文・画像・特典を出せるようになりました
+      （<a href="https://developer.apple.com/news/?id=fk9ps3gv" rel="noopener" target="_blank">Apple の開発者向けのお知らせ</a>・2026年11月4日。{esc(jp_date(OFFER_CHECKED))}に確認。どのサービスで、どの国で出るかは書かれていません）。</p>
+      <ul>
+        <li><strong>案内を受けると、契約は続きます。</strong>解約にはなりません。割引の期間が終わると、ふつうは元の金額に戻ります。</li>
+        <li><strong>やめるつもりなら、案内を断って最後の確認まで進めます。</strong>案内の画面で閉じたり戻ったりすると、解約が済んでいないことがあります。</li>
+        <li><strong>解約できたかを確かめます。</strong>App Store 経由なら「サブスクリプション」の一覧で、そのサービスに終了日が出ていれば解約済みです。サービスのサイトで解約した時は、アカウントの画面の表示か、解約の確認メールを見ます。</li>
+        <li><strong>案内を受けた時は、新しい金額と、割引が終わる日を控えます。</strong>終わる日の前に、続けるかをもう一度決められます。</li>
+      </ul>
+    </div>
 
     <h2 id="yearly">年払いと解約後の注意</h2>
     <div class="card note">
