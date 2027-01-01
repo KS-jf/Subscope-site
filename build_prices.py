@@ -93,7 +93,7 @@ PRICE_HIKES = [
 # 一度きりの話題なので TELECOM_SHOW_UNTIL を過ぎたら build の時に節ごと消える（行は残してよい）。
 # - when: いつの利用分から。rise: 上がる額（税込）。examples: 代表的なプランだけ（全プランは公式の一覧へ）
 # - existing: 契約中の人も対象か。official: (表示名, 対象プランの載った公式ページ)。checked: 公式ページを読んだ日
-TELECOM_SHOW_UNTIL = "2027-02-28"
+TELECOM_SHOW_UNTIL = "2027-06-30"
 TELECOM_CT = "web-prices-telecom"
 TELECOM_HIKES = [
     {"name": "ドコモ", "kind": "スマホ", "date": "2026-12-01",
@@ -148,6 +148,32 @@ TELECOM_HIKES = [
      "official": ("ソフトバンク「YouTube Premium バリュー特典」の月額料金改定等のご案内",
                   "https://www.softbank.jp/mobile/info/personal/news/price_plan/20261111a/"),
      "checked": "2026-12-25"},
+    # スマホとセットの動画・音楽の値上げ（inbox ss-261231-1・2027-01-01）。節の期限を 2/28 → 6/30 に延ばした
+    {"name": "楽天モバイル「トク得！エンタメセレクション」の DMMプレミアム", "kind": "スマホのオプション（DMMプレミアム）",
+     "date": "2027-02-01",
+     "when": "2/1 から",
+     "rise": "+110円",
+     "examples": ["550円 → 660円", "毎月の楽天ポイントの還元は 100 → 120 ポイント"],
+     "existing": "対象（2027/1/31 までに申し込んだ人も、2/1 から新しい額）",
+     "note": "DMMプレミアムに初めて登録した時の DMMポイントの還元も 550 → 660 ポイントに変わる",
+     "official": ("楽天モバイル「トク得！エンタメセレクション『DMMプレミアム』の月額利用料改定のお知らせ」",
+                  "https://network.mobile.rakuten.co.jp/information/news/service/4034/"),
+     "checked": "2027-01-01"},
+    {"name": "au・UQ mobile の Netflix／Apple Music のセット", "kind": "スマホの料金プラン・オプション（Netflix・Apple Music）",
+     "date": "2027-06-01",
+     "when": "2027/6/1 から",
+     "rise": "+99〜300円",
+     "examples": ["個別に入る Netflix 広告つきスタンダード 890円 → 990円",
+                  "個別に入る Netflix スタンダード 1,590円 → 1,790円／プレミアム 2,290円 → 2,590円",
+                  "Netflix（広告つきスタンダード）がセットの au プラン +99円",
+                  "Apple Music がセットの au プラン +99円（両方がセットのプランは +198円）"],
+     "existing": "対象",
+     "note": "au／UQ mobile から個別に Netflix（ベーシック）へ入っている人は、2027/6/30 に自動で解約になる"
+             "（続けられるプランへの移り方は別に案内が届く）。"
+             "ベーシックがセットの古い au プランは、含まれる Netflix のプランと追加料金が変わる（プランごとの額は公式の別紙）",
+     "official": ("KDDI「各種エンタメコンテンツがセットになった料金プランの改定について」",
+                  "https://newsroom.kddi.com/news/detail/kddi_nr-1238_4822.html"),
+     "checked": "2027-01-01"},
 ]
 
 
@@ -433,11 +459,11 @@ def render_telecom_hikes(today: dt.date) -> str:
             "</tr>"
         )
     return (
-        "<h2 id=\"telecom\">通信の値上げ（2026年12月〜2027年2月）</h2>"
+        "<h2 id=\"telecom\">通信の値上げ（2026年12月〜2027年6月）</h2>"
         "<p>サブスクではありませんが、毎月かならず引き落とされる固定費として、スマホと光回線の値上げ"
-        "（割引の終わり・特典の引き下げも含みます）もまとめました。"
+        "（割引の終わり・特典の引き下げ・スマホとセットの動画や音楽の値上げも含みます）もまとめました。"
         "どれも<strong>すでに契約している人も対象</strong>で、手続きをしなくても自動で新しい料金に切り替わります。"
-        "1 月〜2 月の請求で初めて気づく人が多いので、先に確かめておくと安心です。"
+        "値上げの後の最初の請求で初めて気づく人が多いので、先に確かめておくと安心です。"
         "上がる額はプランごとに違うため、代表的なプランだけを載せています。自分のプランは「公式の案内」から確認してください。</p>"
         "<div class=\"tablewrap\"><table class=\"hikes telecom\">"
         "<thead><tr><th scope=\"col\">サービス</th><th scope=\"col\">いつから</th>"
